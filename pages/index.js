@@ -1,8 +1,7 @@
 import Link from "next/link";
-import { FileText, Github } from "lucide-react";
 import Layout from "../components/layout";
-import { AuthorLine, ProjectGrid, SectionHeader, WritingList } from "../components/editorial";
-import { SurfaceFigure, TokenMark } from "../components/visuals";
+import { AuthorLine, ProjectList, SectionHeader, WritingList } from "../components/editorial";
+import { WaveFigure } from "../components/visuals";
 import { site } from "../content/site";
 import { projects } from "../content/projects";
 import { publications } from "../content/publications";
@@ -10,57 +9,47 @@ import { getSortedPostsData } from "../lib/posts";
 
 export default function Home({ posts }) {
   const paper = publications.find((publication) => publication.featured);
-  return <Layout description={`${site.intro} ${site.education} Explore my projects, research, and writing.`}>
+
+  return <Layout description={`${site.education} ${site.intro}`}>
     <section className="hero" aria-labelledby="hero-title">
-      <div className="hero-copy">
-        <p className="eyebrow hero-role"><span aria-hidden="true" />{site.role}</p>
-        <h1 id="hero-title">Hi, I’m<br /><em>{site.firstName}.</em></h1>
-        <p className="hero-lead">{site.intro}</p>
-        <p className="hero-detail">{site.education}</p>
-        <div className="actions hero-actions">
-          <Link className="button button-primary" href="#selected-projects">Explore projects</Link>
-          <a className="button" href={site.github}><Github size={17} aria-hidden="true" /> GitHub</a>
-          <Link className="text-link" href="/research">Research</Link>
-          {site.resume && <a className="text-link" href={site.resume}>Résumé</a>}
+      <div>
+        <h1 id="hero-title">Hi, I’m {site.firstName}.</h1>
+        <p>{site.education} {site.intro}</p>
+        <div className="actions hero-links">
+          <a href={site.github}>GitHub</a>
+          {site.resume && <a href={site.resume}>Résumé</a>}
         </div>
       </div>
-      <SurfaceFigure />
+      <WaveFigure />
     </section>
 
-    {paper && <section className="home-section home-research" aria-labelledby="featured-publication">
-      <div className="publication-feature">
-        <div>
-          <p className="eyebrow publication-kicker"><FileText size={15} aria-hidden="true" /> Featured publication</p>
-          <h2 id="featured-publication"><Link href="/research">{paper.title}</Link></h2>
-          <AuthorLine authors={paper.authors} />
-          <p className="publication-venue">{paper.venue} <span aria-hidden="true">·</span> {paper.status}</p>
-          <p className="publication-summary">{paper.summary}</p>
-          <div className="actions paper-actions">
-            <Link href="/research" className="button button-primary">Explore the research</Link>
-            <a href={paper.pdf} className="button">Paper PDF</a>
-            <a href={paper.arxiv} className="text-link">arXiv</a>
-            <a href={paper.openReview} className="text-link">OpenReview</a>
-          </div>
+    {paper && <section className="home-section" aria-labelledby="featured-publication">
+      <h2 id="featured-publication">Research</h2>
+      <article className="home-paper">
+        <h3><Link href="/research">{paper.title}</Link></h3>
+        <AuthorLine authors={paper.authors} />
+        <p className="publication-venue">{paper.venue} · {paper.status}</p>
+        <p className="publication-summary">{paper.summary}</p>
+        <div className="actions paper-links">
+          <a href={paper.pdf}>PDF</a>
+          <a href={paper.arxiv}>arXiv</a>
+          <a href={paper.openReview}>OpenReview</a>
         </div>
-        <div className="paper-visual"><TokenMark /></div>
-      </div>
+      </article>
     </section>}
 
     <section className="home-section" id="selected-projects">
       <SectionHeader title="Selected projects" link="/projects" label="All projects" />
-      <ProjectGrid items={projects.filter((project) => project.featured)} />
+      <ProjectList items={projects.filter((project) => project.featured)} heading="h3" />
     </section>
 
-    <section className="home-section now-panel">
+    <section className="home-section">
       <h2>Currently exploring</h2>
-      <div>
-        <p>{site.now}</p>
-        <ul className="interest-list">{site.interests.map((interest) => <li key={interest}>{interest}</li>)}</ul>
-      </div>
+      <p className="now-note">{site.now}</p>
     </section>
 
     {posts.length > 0 && <section className="home-section">
-      <SectionHeader title="Writing" link="/blogs" label="Writing archive" />
+      <SectionHeader title="Writing" link="/blogs" label="All posts" />
       <WritingList posts={posts} heading="h3" />
     </section>}
   </Layout>;

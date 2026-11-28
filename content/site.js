@@ -7,9 +7,8 @@ export const site = {
   github: "https://github.com/blackpanther26",
   email: "priyanshuchahal1@gmail.com",
   resume: null,
-  role: "Developer · Mathematics student",
-  intro: "I like building software and understanding the ideas that make it work.",
-  education: "I study Mathematics and Computing at IIT Roorkee.",
+  intro: "I like building software and figuring out how it works.",
+  education: "I’m a developer studying Mathematics and Computing at IIT Roorkee.",
   about: [
     "I’m a pre-final-year BS–MS student in Mathematics and Computing at the Indian Institute of Technology Roorkee. I like following an idea from its mathematical description to the point where I can see it working in code.",
     "At SDSLabs, I’ve worked on a vector database in Rust and explored how sequence models are put together. I’ve also built database-backed applications and co-authored a paper on making pretrained Vision Transformers more efficient.",

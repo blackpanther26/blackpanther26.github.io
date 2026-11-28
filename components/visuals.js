@@ -1,49 +1,20 @@
 import { useState } from "react";
 import Image from "next/image";
 
-function makeSurface(phase) {
-  const values = Array.from({ length: 23 }, (_, index) => (index - 11) / 3);
-  const detail = Array.from({ length: 69 }, (_, index) => (index - 34) / 9.25);
+const wavePoints = Array.from({ length: 121 }, (_, index) => {
+  const x = (index - 60) / 10;
+  const y = Math.exp(-0.115 * x ** 2) * Math.cos(1.9 * x);
+  return `${(index * 1.4 + 6).toFixed(1)},${(31 - y * 23).toFixed(1)}`;
+}).join(" ");
 
-  function project(x, y) {
-    const radius = Math.hypot(x, y);
-    const z = Math.cos(1.9 * radius - phase) * Math.exp(-0.115 * radius ** 2);
-    return [280 + (x - y) * 25.8, 164 + (x + y) * 11.8 - z * 73];
-  }
-
-  return [false, true].flatMap((transpose) =>
-    values.map((fixed) =>
-      detail.map((step) => project(...(transpose ? [step, fixed] : [fixed, step]))
-        .map((value) => value.toFixed(1)).join(",")).join(" "),
-    ),
-  );
-}
-
-export function SurfaceFigure() {
-  const [phase, setPhase] = useState(0.45);
-  return (
-    <figure className="surface-figure">
-      <div className="figure-top mono">
-        <span><span className="figure-marker" aria-hidden="true" /> Damped radial wave</span>
-        <span>ℝ² → ℝ</span>
-      </div>
-      <svg viewBox="0 0 560 308" role="img" aria-label="A wireframe wave rippling outward from the center of a two-dimensional surface">
-        <ellipse cx="280" cy="168" rx="205" ry="104" className="surface-orbit" />
-        <path d="M36 168H524M280 40V280" className="surface-axis" />
-        <g className="surface-lines">
-          {makeSurface(phase).map((points, index) => <polyline key={index} points={points} />)}
-        </g>
-        <path d="M107 263l29-14m-29 14 27 15m-27-15v-27" className="surface-key" />
-        <g className="axis-label"><text x="139" y="251">y</text><text x="138" y="286">x</text><text x="104" y="231">z</text></g>
-      </svg>
-      <figcaption className="figure-bottom">
-        <span className="formula">z = e<sup>−0.115r²</sup> cos(1.9r − φ)</span>
-        <label className="phase-control mono">Phase
-          <input type="range" min="0" max="6.28" step="0.01" value={phase} onChange={(event) => setPhase(Number(event.target.value))} />
-        </label>
-      </figcaption>
-    </figure>
-  );
+export function WaveFigure() {
+  return <figure className="wave-figure">
+    <svg viewBox="0 0 180 62" role="img" aria-label="A cosine wave that tapers toward both ends">
+      <path d="M6 31H174" className="wave-axis" />
+      <polyline points={wavePoints} className="wave-line" />
+    </svg>
+    <figcaption>Damped cosine</figcaption>
+  </figure>;
 }
 
 const points = [[34,55],[69,79],[82,33],[106,117],[41,137],[100,65],[143,76],[147,116],[164,96],[175,131],[190,71],[208,108],[223,45],[254,57],[230,85],[267,93],[243,116],[82,151],[125,156],[200,151],[275,142],[53,100],[130,52],[224,135],[273,36]];
@@ -106,7 +77,7 @@ function Attention({ active = 1 }) {
   </>;
 }
 
-export function TokenMark() {
+function TokenMark() {
   return <svg viewBox="0 0 310 180" aria-hidden="true">
     <path d="M106 45Q158 45 170 67M106 90h63m-63 45q52 0 64-22m43-23h58" className="diagram-edge" strokeDasharray="3 5" />
     {Array.from({ length: 16 }, (_, i) => <rect key={i} x={36 + (i % 4) * 18} y={54 + Math.floor(i / 4) * 18} width="13" height="13" rx="2" className={i % 3 === 0 ? "diagram-strong" : "diagram-pale"} />)}
@@ -126,7 +97,7 @@ const labels = {
 export function ProjectArt({ type, image }) {
   if (image) return <div className="project-art"><Image className="project-art-image" src={image.src} alt={image.alt} width={image.width} height={image.height} /></div>;
   const Art = illustrations[type];
-  return <div className={`project-art art-${type}`}>{type === "tokens" ? <TokenMark /> : Art &&
+  return <div className="project-art">{type === "tokens" ? <TokenMark /> : Art &&
     <svg viewBox="0 0 300 180" role="img" aria-label={labels[type]}><Art /></svg>}
   </div>;
 }

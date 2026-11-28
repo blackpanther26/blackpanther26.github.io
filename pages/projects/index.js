@@ -1,6 +1,6 @@
 import { useState } from "react";
 import Layout from "../../components/layout";
-import { PageIntro, ProjectGrid } from "../../components/editorial";
+import { PageIntro, ProjectList } from "../../components/editorial";
 import { projects } from "../../content/projects";
 
 const categories = ["All projects", ...new Set(projects.map((project) => project.category))];
@@ -15,6 +15,6 @@ export default function Projects() {
       {categories.map((item) => <button type="button" key={item} aria-pressed={item === category} onClick={() => setCategory(item)}>{item}</button>)}
     </div>
     <p className="sr-only" role="status">{items.length} {items.length === 1 ? "project" : "projects"}</p>
-    <ProjectGrid items={items} />
+    <ProjectList items={items} illustrated />
   </Layout>;
 }

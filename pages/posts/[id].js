@@ -24,7 +24,7 @@ export default function Post({ post }) {
       <p className="article-meta mono"><Date dateString={post.date} /> <span aria-hidden="true">·</span> {post.minutes} min read</p>
       <div className="article-reading">
         <div className="article-body">
-          {post.headings.length > 2 && <details className="mobile-contents">
+          {post.headings.length > 2 && <details className="article-contents">
             <summary>On this page</summary>
             <nav aria-label="Article contents">{post.headings.map(({ id, title }) => <a key={id} href={`#${id}`}>{title}</a>)}</nav>
           </details>}

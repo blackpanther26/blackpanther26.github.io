@@ -26,21 +26,18 @@ export function Tags({ items }) {
   </ul>;
 }
 
-export function ProjectGrid({ items }) {
-  return <div className="project-grid">
-    {items.map((project) => <article className="project-card" key={project.slug}>
-      {(project.visual || project.image) && <Link href={`/projects/${project.slug}`} className="project-visual-link" aria-label={`${project.title} case study`}>
-        <ProjectArt type={project.visual} image={project.image} />
-      </Link>}
-      <div className="project-card-copy">
-        <p className="eyebrow">{project.category}</p>
-        <h3><Link href={`/projects/${project.slug}`}>{project.title}</Link></h3>
+export function ProjectList({ items, heading: Heading = "h2", illustrated = false }) {
+  return <div className="project-list">
+    {items.map((project) => <article className="project-entry" key={project.slug}>
+      <div>
+        <Heading><Link href={`/projects/${project.slug}`}>{project.title}</Link></Heading>
         <p>{project.summary}</p>
-        <Tags items={project.technologies} />
-        <div className="project-card-links">
-          {project.links?.filter(({ preview }) => preview).map(({ label, url }) => <a className="text-link" href={url} key={url}>{label}</a>)}
-        </div>
+        <p className="project-meta">{project.category} · {project.technologies.join(", ")}</p>
+        {illustrated && project.links?.some(({ preview }) => preview) && <div className="actions project-links">
+          {project.links.filter(({ preview }) => preview).map(({ label, url }) => <a href={url} key={url}>{label}</a>)}
+        </div>}
       </div>
+      {illustrated && (project.visual || project.image) && <ProjectArt type={project.visual} image={project.image} />}
     </article>)}
   </div>;
 }
@@ -54,8 +51,9 @@ export function AuthorLine({ authors }) {
 export function WritingList({ posts, heading: Heading = "h2" }) {
   return <div className="writing-list">
     {posts.map((post) => <article key={post.id} className="writing-item">
-      <div className="mono writing-date"><Date dateString={post.date} /><span>{post.minutes} min read</span></div>
-      <div><Heading><Link href={`/posts/${post.id}`}>{post.title}</Link></Heading>{post.description && <p>{post.description}</p>}</div>
+      <Heading><Link href={`/posts/${post.id}`}>{post.title}</Link></Heading>
+      <p className="writing-date"><Date dateString={post.date} /> · {post.minutes} min read</p>
+      {post.description && <p>{post.description}</p>}
     </article>)}
   </div>;
 }

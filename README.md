@@ -38,7 +38,7 @@ Writing supports Markdown tables, fenced code with a language tag, inline math w
 
 ## Customize the design
 
-Light and dark design tokens live at the top of [styles/global.css](styles/global.css). The site follows the system theme until a visitor uses the theme toggle. Fonts and diagrams are served from the site. Update `public/favicon.svg` and `public/social-card.png` if the identity or design changes.
+Light and dark design tokens live at the top of [styles/global.css](styles/global.css). The site follows the system theme until a visitor uses the theme toggle. The typography uses system fonts, and diagrams are served from the site. Update `public/favicon.svg` and `public/social-card.png` if the identity or design changes.
 
 ## Deploy to GitHub Pages
 
