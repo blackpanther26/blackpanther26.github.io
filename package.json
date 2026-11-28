@@ -1,31 +1,38 @@
 {
   "private": true,
   "scripts": {
-    "build": "next build",
+    "build": "next build && node scripts/finish-export.mjs",
     "dev": "next dev --turbopack",
-    "start": "next start"
+    "start": "serve out",
+    "lint": "eslint ."
   },
   "dependencies": {
+    "@fontsource-variable/inter": "^5.2.0",
+    "@fontsource-variable/jetbrains-mono": "^5.2.0",
+    "@fontsource-variable/space-grotesk": "^5.2.0",
     "date-fns": "^2.29.3",
     "gray-matter": "^4.0.3",
     "katex": "^0.16.22",
     "lucide-react": "^0.544.0",
-    "next": "latest",
-    "react": "latest",
-    "react-dom": "latest",
-    "react-icons": "^5.5.0",
-    "react-latex-next": "^3.0.0",
+    "next": "15.5.29",
+    "react": "19.2.9",
+    "react-dom": "19.2.9",
+    "rehype-highlight": "^7.0.2",
     "rehype-katex": "^7.0.1",
     "rehype-stringify": "^10.0.1",
-    "remark": "^14.0.2",
     "remark-gfm": "^4.0.1",
-    "remark-html": "^15.0.1",
     "remark-math": "^6.0.0",
     "remark-parse": "^11.0.0",
     "remark-rehype": "^11.1.2",
+    "serve": "^14.2.5",
     "unified": "^11.0.5"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3.3.7",
+    "eslint": "^9.39.0",
+    "eslint-config-next": "15.5.29"
   }
 }
