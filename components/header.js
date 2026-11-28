@@ -1,58 +1,37 @@
 import Link from "next/link";
-import styles from "./header.module.css";
+import { useRouter } from "next/router";
+import { Moon, Sun } from "lucide-react";
 import { useTheme } from "../contexts/ThemeContext";
-import { MdSunny } from "react-icons/md";
-import { FaMoon } from "react-icons/fa";
-import { Snowflake } from "lucide-react";
+import { site } from "../content/site";
 
-import "katex/dist/katex.min.css";
+const navigation = [
+  { label: "Projects", path: "/projects" },
+  { label: "Research", path: "/research" },
+  { label: "Writing", path: "/blogs", alternate: "/posts/" },
+  { label: "About", path: "/about" },
+];
 
-const name = "Priyanshu Chahal";
+export default function Header() {
+  const { pathname } = useRouter();
+  const { theme, toggleTheme } = useTheme();
 
-export default function Header({ home }) {
-  const { isDark, toggleTheme } = useTheme();
-
-  return (
-    <header className={styles.header}>
-      <div className={styles.profileSection}>
-        <Link href="/">
-          <div className="logo">
-            <Snowflake size={80} />
-          </div>
-        </Link>
-      </div>
-
-      <div className={styles.centerSection}>
-        <div className={styles.nameSection}>
-          <Link href="/" className={styles.nameLink}>
-            {name}
-          </Link>
-        </div>
-
-        <nav className={styles.navigation}>
-          <Link href="/" className={styles.navLink}>
-            Home
-          </Link>
-          <span className={styles.separator}>|</span>
-          <Link href="/blogs" className={styles.navLink}>
-            Blogs
-          </Link>
-          <span className={styles.separator}>|</span>
-          <Link href="/about" className={styles.navLink}>
-            About
-          </Link>
-        </nav>
-      </div>
-
-      <div className={styles.themeSection}>
-        <button
-          onClick={toggleTheme}
-          className={styles.themeButton}
-          aria-label="Toggle theme"
-        >
-          {isDark ? <MdSunny color="white" /> : <FaMoon />}
+  return <header className="site-header">
+    <div className="shell header-inner">
+      <Link href="/" className="brand" aria-current={pathname === "/" ? "page" : undefined}>
+        {site.name}
+      </Link>
+      <nav aria-label="Primary navigation">
+        {navigation.map(({ label, path, alternate }) => {
+          const active = pathname === path || pathname.startsWith(`${path}/`) ||
+            (alternate && pathname.startsWith(alternate));
+          return <Link key={path} href={path} aria-current={active ? (pathname === path ? "page" : "location") : undefined}>{label}</Link>;
+        })}
+      </nav>
+      <div className="header-tools">
+        <button className="icon-control theme-toggle" type="button" onClick={toggleTheme} aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}>
+          <Moon className="theme-moon" size={18} aria-hidden="true" /><Sun className="theme-sun" size={18} aria-hidden="true" />
         </button>
       </div>
-    </header>
-  );
+    </div>
+  </header>;
 }

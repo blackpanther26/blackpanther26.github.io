@@ -1,47 +1,50 @@
-import Head from "next/head";
 import Layout from "../../components/layout";
-import { getAllPostIds, getPostData } from "../../lib/posts";
 import Date from "../../components/date";
-import utilStyles from "../../styles/utils.module.css";
+import { BackLink, PageIntro } from "../../components/editorial";
+import { getAllPostIds, getPostData } from "../../lib/posts";
+
+export default function Post({ post }) {
+  async function copyCode(event) {
+    const button = event.target.closest("button[data-copy-code]");
+    if (!button) return;
+    const block = button.closest(".article-code");
+    const status = block.querySelector("[role=status]");
+    try {
+      await navigator.clipboard.writeText(block.querySelector("code").textContent);
+      status.textContent = "Copied";
+    } catch {
+      status.textContent = "Select the code to copy it.";
+    }
+  }
+
+  return <Layout title={post.title} path={`/posts/${post.id}`} description={post.description || post.title} published={post.date} type="article">
+    <article className="detail-page article-page">
+      <BackLink href="/blogs">Writing</BackLink>
+      <PageIntro title={post.title} />
+      <p className="article-meta mono"><Date dateString={post.date} /> <span aria-hidden="true">·</span> {post.minutes} min read</p>
+      <div className="article-reading">
+        <div className="article-body">
+          {post.headings.length > 2 && <details className="article-contents">
+            <summary>On this page</summary>
+            <nav aria-label="Article contents">{post.headings.map(({ id, title }) => <a key={id} href={`#${id}`}>{title}</a>)}</nav>
+          </details>}
+          {/* Markdown comes from the repository and raw HTML is disabled in the parser. */}
+          <div onClick={copyCode} dangerouslySetInnerHTML={{ __html: post.contentHtml }} />
+        </div>
+        {post.headings.length > 2 && <aside className="contents">
+          <nav aria-label="Article contents"><h2>On this page</h2>
+            {post.headings.map(({ id, title }) => <a key={id} href={`#${id}`}>{title}</a>)}
+          </nav>
+        </aside>}
+      </div>
+    </article>
+  </Layout>;
+}
+
+export function getStaticPaths() {
+  return { paths: getAllPostIds(), fallback: false };
+}
 
 export async function getStaticProps({ params }) {
-  const postData = await getPostData(params.id);
-
-  return {
-    props: {
-      postData,
-    },
-  };
-}
-
-export default function Post({ postData }) {
-  return (
-    <Layout>
-      <Head>
-        <title>{postData.title}</title>
-        <link
-          rel="stylesheet"
-          href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css"
-          integrity="sha384-yq4B9OBdI0rD03vwDn8VUAIq2m/gBBPRvFJvd+N6GDlV0E9h1V56MRHJ/VGZ4I5A"
-          crossOrigin="anonymous"
-        />
-      </Head>
-      <article>
-        <h1 className={utilStyles.headingXl}>{postData.title}</h1>
-        <div className={utilStyles.lightText}>
-          <Date dateString={postData.date} />
-        </div>
-        <div dangerouslySetInnerHTML={{ __html: postData.contentHtml }} />
-      </article>
-    </Layout>
-  );
-}
-
-export async function getStaticPaths() {
-  const paths = getAllPostIds();
-
-  return {
-    paths,
-    fallback: false,
-  };
+  return { props: { post: await getPostData(params.id) } };
 }
