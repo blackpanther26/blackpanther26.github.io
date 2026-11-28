@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { useRouter } from "next/router";
-import { Moon, Snowflake, Sun } from "lucide-react";
+import { Moon, Sun } from "lucide-react";
 import { useTheme } from "../contexts/ThemeContext";
 import { site } from "../content/site";
 
@@ -18,7 +18,7 @@ export default function Header() {
   return <header className="site-header">
     <div className="shell header-inner">
       <Link href="/" className="brand" aria-current={pathname === "/" ? "page" : undefined}>
-        <Snowflake className="brand-mark" aria-hidden="true" /> <span>{site.name}</span>
+        {site.name}
       </Link>
       <nav aria-label="Primary navigation">
         {navigation.map(({ label, path, alternate }) => {
