@@ -59,16 +59,17 @@ export const projects = [
   {
     slug: "from-neurons-to-transformers",
     title: "From Neurons to Transformers",
-    summary: "An SDSLabs project exploring neural machine translation through recurrent models, attention, and Transformer blocks.",
+    summary: "Independent PyTorch coursework on recurrent networks, image captioning, and Transformers, using University of Michigan course materials.",
     category: "Model Internals",
-    technologies: ["LSTM", "Seq2Seq", "Attention", "Transformers"],
+    technologies: ["PyTorch", "LSTM", "Attention", "Transformers"],
     featured: true,
-    ownership: "SDSLabs project",
+    ownership: "Independent coursework",
     visual: "attention",
-    links: [],
+    links: [{ label: "Coursework repository", preview: true, url: "https://github.com/blackpanther26/DL-for-CV-UMich" }],
     sections: [
-      { title: "Sequence-to-sequence translation", body: "The project uses translation to study how an LSTM encoder and decoder represent and produce sequences. Teacher forcing feeds a reference token into the decoder during training. Attention lets the decoder look back across source states when producing each output." },
-      { title: "Inside a Transformer block", body: "The Transformer portion works through positional encodings, scaled dot-product attention, multiple attention heads, and encoder and decoder blocks. The interactive matrix illustrates how a query position distributes attention across key positions." },
+      { title: "Course context", body: "I worked through assignments from Justin Johnson’s Deep Learning for Computer Vision course at the University of Michigan (EECS 498-007 / 598-005), using the provided notebooks and starter code." },
+      { title: "Recurrent networks for image captioning", body: "I implemented recurrent and LSTM updates in PyTorch and worked through how an attention-based captioning model uses image features to generate a sequence of words." },
+      { title: "Inside a Transformer block", body: "I worked through scaled dot-product attention, multi-head attention, positional encodings, and encoder and decoder blocks. The assignment uses a toy sequence-to-sequence task that maps arithmetic expressions to their results." },
     ],
   },
   {
