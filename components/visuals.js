@@ -1,22 +1,6 @@
 import { useState } from "react";
 import Image from "next/image";
 
-const wavePoints = Array.from({ length: 121 }, (_, index) => {
-  const x = (index - 60) / 10;
-  const y = Math.exp(-0.115 * x ** 2) * Math.cos(1.9 * x);
-  return `${(index * 1.4 + 6).toFixed(1)},${(31 - y * 23).toFixed(1)}`;
-}).join(" ");
-
-export function WaveFigure() {
-  return <figure className="wave-figure">
-    <svg viewBox="0 0 180 62" role="img" aria-label="A cosine wave that tapers toward both ends">
-      <path d="M6 31H174" className="wave-axis" />
-      <polyline points={wavePoints} className="wave-line" />
-    </svg>
-    <figcaption>Damped cosine</figcaption>
-  </figure>;
-}
-
 const points = [[34,55],[69,79],[82,33],[106,117],[41,137],[100,65],[143,76],[147,116],[164,96],[175,131],[190,71],[208,108],[223,45],[254,57],[230,85],[267,93],[243,116],[82,151],[125,156],[200,151],[275,142],[53,100],[130,52],[224,135],[273,36]];
 const middle = [151, 91];
 

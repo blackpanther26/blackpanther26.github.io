@@ -1,7 +1,6 @@
 import Link from "next/link";
 import Layout from "../components/layout";
 import { AuthorLine, ProjectList, SectionHeader, WritingList } from "../components/editorial";
-import { WaveFigure } from "../components/visuals";
 import { site } from "../content/site";
 import { projects } from "../content/projects";
 import { publications } from "../content/publications";
@@ -12,15 +11,12 @@ export default function Home({ posts }) {
 
   return <Layout description={`${site.education} ${site.intro}`}>
     <section className="hero" aria-labelledby="hero-title">
-      <div>
-        <h1 id="hero-title">Hi, I’m {site.firstName}.</h1>
-        <p>{site.education} {site.intro}</p>
-        <div className="actions hero-links">
-          <a href={site.github}>GitHub</a>
-          {site.resume && <a href={site.resume}>Résumé</a>}
-        </div>
+      <h1 id="hero-title">Hi, I’m {site.firstName}.</h1>
+      <p>{site.education} {site.intro}</p>
+      <div className="actions hero-links">
+        <a href={site.github}>GitHub</a>
+        {site.resume && <a href={site.resume}>Résumé</a>}
       </div>
-      <WaveFigure />
     </section>
 
     {paper && <section className="home-section" aria-labelledby="featured-publication">
