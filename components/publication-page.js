@@ -3,7 +3,6 @@ import { Download } from "lucide-react";
 import Layout from "./layout";
 import { AuthorLine, BackLink, PageIntro } from "./editorial";
 import CopyButton from "./copy-button";
-import { TokenDemo } from "./visuals";
 import { projects } from "../content/projects";
 
 export default function PublicationPage({ publication: paper, path, others = [] }) {
@@ -29,7 +28,6 @@ export default function PublicationPage({ publication: paper, path, others = [] 
       <div className="research-reading">
         <div className="detail-prose">
           <section id="summary"><h2>Summary</h2><p>{paper.summary}</p>{paper.summaryDetail && <p>{paper.summaryDetail}</p>}</section>
-          {paper.visualization === "prune-and-merge" && <TokenDemo />}
           {paper.methods?.length > 0 && <section id="method"><h2>Method & evaluation</h2>
             {paper.methods.map(({ title, body }) => <div className="method-step" key={title}><h3>{title}</h3><p>{body}</p></div>)}
           </section>}
