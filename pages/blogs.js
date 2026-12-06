@@ -4,7 +4,7 @@ import { getSortedPostsData } from "../lib/posts";
 
 export default function Blogs({ posts }) {
   return <Layout title="Writing" path="/blogs" description="Technical writing by Priyanshu Chahal about software, mathematics, and model internals.">
-    <PageIntro title="Writing">Notes on ideas I’ve wanted to understand well enough to explain.</PageIntro>
+    <PageIntro title="Writing" />
     <WritingList posts={posts} />
   </Layout>;
 }

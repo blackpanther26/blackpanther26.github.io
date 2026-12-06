@@ -1,12 +1,7 @@
 import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
 import { site } from "../content/site";
-import { ProjectArt } from "./visuals";
 import Date from "./date";
-
-export function SectionHeader({ title, link, label }) {
-  return <div className="section-heading"><h2>{title}</h2>{link && <Link href={link} className="text-link">{label}</Link>}</div>;
-}
 
 export function PageIntro({ label, title, children }) {
   return <header className="page-intro">
@@ -26,19 +21,19 @@ export function Tags({ items }) {
   </ul>;
 }
 
-export function ProjectList({ items, heading: Heading = "h2", illustrated = false }) {
+export function ProjectList({ items }) {
   return <div className="project-list">
-    {items.map((project) => <article className="project-entry" key={project.slug}>
-      <div>
-        <Heading><Link href={`/projects/${project.slug}`}>{project.title}</Link></Heading>
-        <p>{project.summary}</p>
+    {items.map((project) => {
+      const links = project.links?.filter(({ preview }) => preview) ?? [];
+      return <article className="project-entry" key={project.slug}>
+        <h2><Link href={`/projects/${project.slug}`}>{project.title}</Link></h2>
+        {project.listingSummary && <p>{project.listingSummary}</p>}
         <p className="project-meta">{project.category} · {project.technologies.join(", ")}</p>
-        {illustrated && project.links?.some(({ preview }) => preview) && <div className="actions project-links">
-          {project.links.filter(({ preview }) => preview).map(({ label, url }) => <a href={url} key={url}>{label}</a>)}
+        {links.length > 0 && <div className="actions project-links">
+          {links.map(({ label, url }) => <a href={url} key={url}>{label}</a>)}
         </div>}
-      </div>
-      {illustrated && (project.visual || project.image) && <ProjectArt type={project.visual} image={project.image} />}
-    </article>)}
+      </article>;
+    })}
   </div>;
 }
 
@@ -48,12 +43,11 @@ export function AuthorLine({ authors }) {
   </span>)}</p>;
 }
 
-export function WritingList({ posts, heading: Heading = "h2" }) {
+export function WritingList({ posts }) {
   return <div className="writing-list">
     {posts.map((post) => <article key={post.id} className="writing-item">
-      <Heading><Link href={`/posts/${post.id}`}>{post.title}</Link></Heading>
+      <h2><Link href={`/posts/${post.id}`}>{post.title}</Link></h2>
       <p className="writing-date"><Date dateString={post.date} /> · {post.minutes} min read</p>
-      {post.description && <p>{post.description}</p>}
     </article>)}
   </div>;
 }

@@ -19,7 +19,6 @@ export const publications = [
     repository: "https://github.com/Chalhotra/ViT-Token-Economy",
     doi: "10.48550/arXiv.2610.18039",
     relatedProjects: ["vit-token-economy"],
-    visualization: "prune-and-merge",
     methods: [
       { title: "The cost of visual tokens", body: "A Vision Transformer turns an image into patch tokens. Self-attention compares pairs of tokens, so the attention computation grows quadratically with sequence length. Reducing the sequence inside a pretrained network can save computation in subsequent layers." },
       { title: "Prune by class attention", body: "The method ranks patch tokens by their attention from the class token, averaged over attention heads. The most attended patches remain individually represented. The remaining patches are fused into one attention-weighted token to retain some background context." },
